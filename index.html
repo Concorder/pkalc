@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171b29" />
+    <title>Typewise — Pokémon Type Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>TYPEWISE</span></div>
+        <span class="top-note">Pokémon type calculator</span>
+      </header>
+      <section class="calculator" aria-label="Type calculator">
+        <div class="chart-section">
+          <div class="chart-heading"><div><h1 id="chart-title">Attack</h1><span id="chart-description">Tap defender columns · up to 2 types</span></div><button id="clear-button" class="clear-button" type="button">Clear</button></div>
+          <div id="result-strip" class="result-strip" aria-live="polite"></div>
+          <div class="chart-scroll"><div id="type-chart" class="type-chart" role="table" aria-label="Pokémon type effectiveness chart"></div></div>
+        </div>
+      </section>
+      <nav class="mode-dock" aria-label="Calculator mode">
+        <div class="tabs" role="tablist" aria-label="Calculator mode">
+          <button id="attack-tab" class="tab active" type="button" role="tab" aria-selected="true" data-mode="attack">⚔ &nbsp;Attack</button>
+          <button id="defence-tab" class="tab" type="button" role="tab" aria-selected="false" data-mode="defence">◈ &nbsp;Defence</button>
+          <button id="coverage-tab" class="tab" type="button" role="tab" aria-selected="false" data-mode="coverage">✦ &nbsp;Coverage</button>
+        </div>
+      </nav>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
