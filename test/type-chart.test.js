@@ -40,3 +40,12 @@ test('coverage prioritizes targets that resist all selected attacks', () => {
   assert.equal(ranked[0], 'Fairy');
   assert.ok(ranked.indexOf('Fairy') < ranked.indexOf('Ground'));
 });
+
+test('coverage ranks additions for a four-type selection', () => {
+  const selected = ['Fire', 'Water', 'Electric', 'Grass'];
+  const suggestions = coverageSuggestions(selected);
+  assert.equal(suggestions.length, 14);
+  assert.ok(selected.every(type => !suggestions.includes(type)));
+  assert.ok(suggestions.every((type, index) => index === 0 ||
+    resistanceCoverage(selected, suggestions[index - 1]) >= resistanceCoverage(selected, type)));
+});

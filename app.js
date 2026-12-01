@@ -34,6 +34,7 @@ const state = {mode: "attack", selected: []};
 const $ = id => document.getElementById(id);
 const format = value => `${value === 0.5 ? "½" : value === 0.25 ? "¼" : value}×`;
 const typeClass = type => `type-${type.toLowerCase()}`;
+const TYPE_ICONS = {Normal:"●",Fire:"♨",Water:"💧",Grass:"❀",Electric:"⚡",Ice:"❄",Fighting:"✊",Poison:"☠",Ground:"◭",Flying:"✧",Psychic:"◉",Bug:"✿",Rock:"◆",Ghost:"◕",Dragon:"♜",Dark:"☾",Steel:"⚙",Fairy:"✦"};
 
 // When facing two attack types, a defender must survive the stronger hit.
 export function incomingDamage(attackers, defender) {
@@ -67,10 +68,34 @@ export function coverageSuggestions(attackers) {
 
 function choose(type) {
   if (state.selected.includes(type)) state.selected = state.selected.filter(item => item !== type);
-  else if (state.selected.length === (state.mode === "coverage" ? 3 : 2)) state.selected = [...state.selected.slice(1), type];
+  else if (state.selected.length === (state.mode === "coverage" ? 4 : 2)) state.selected = [...state.selected.slice(1), type];
   else state.selected = [...state.selected, type];
   render();
   $("type-chart").parentElement.scrollLeft = 0;
+}
+
+function renderShortcuts() {
+  const group = $("type-shortcuts");
+  group.setAttribute("aria-label", state.mode === "attack" ? "Select defending types" : "Select attacking types");
+  group.replaceChildren();
+  for (const type of TYPES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `type-shortcut ${typeClass(type)}${state.selected.includes(type) ? " selected" : ""}`;
+    button.setAttribute("aria-label", type);
+    button.setAttribute("aria-pressed", String(state.selected.includes(type)));
+    button.title = type;
+    const icon = document.createElement("span");
+    icon.className = "shortcut-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = TYPE_ICONS[type];
+    const name = document.createElement("span");
+    name.className = "shortcut-name";
+    name.textContent = type;
+    button.append(icon, name);
+    button.addEventListener("click", () => choose(type));
+    group.append(button);
+  }
 }
 
 function createCell(className, text, role, label) {
@@ -176,7 +201,8 @@ function render() {
     tab.setAttribute("aria-selected", String(active));
   }
   $("chart-title").textContent = attack ? "Attack" : coverage ? "Coverage" : "Defence";
-  $("chart-description").textContent = attack ? "Tap defender columns · up to 2 types" : coverage ? "Tap attack rows · up to 3 · R = resisted targets" : "Tap attacker rows · up to 2 types";
+  $("chart-description").textContent = attack ? "Pick defending types · up to 2" : coverage ? "Pick attack types · up to 4 · R = resisted" : "Pick attack types · up to 2";
+  renderShortcuts();
   renderChart();
 }
 
