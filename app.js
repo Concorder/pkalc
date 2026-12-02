@@ -32,7 +32,7 @@ export function effectiveness(attacker, defenders) {
 
 const state = {mode: "attack", selected: []};
 const $ = id => document.getElementById(id);
-const format = value => `${value === 0.5 ? "½" : value === 0.25 ? "¼" : value}×`;
+const format = value => `${({0.5:"½",0.25:"¼",0.125:"⅛",0.0625:"1/16"})[value] ?? value}×`;
 const typeClass = type => `type-${type.toLowerCase()}`;
 const TYPE_ICONS = {Normal:"●",Fire:"♨",Water:"💧",Grass:"❀",Electric:"⚡",Ice:"❄",Fighting:"✊",Poison:"☠",Ground:"◭",Flying:"✧",Psychic:"◉",Bug:"✿",Rock:"◆",Ghost:"◕",Dragon:"♜",Dark:"☾",Steel:"⚙",Fairy:"✦"};
 
@@ -68,7 +68,7 @@ export function coverageSuggestions(attackers) {
 
 function choose(type) {
   if (state.selected.includes(type)) state.selected = state.selected.filter(item => item !== type);
-  else if (state.selected.length === (state.mode === "coverage" ? 4 : 2)) state.selected = [...state.selected.slice(1), type];
+  else if (state.selected.length === (state.mode === "defence" ? 2 : 4)) state.selected = [...state.selected.slice(1), type];
   else state.selected = [...state.selected, type];
   render();
   $("type-chart").parentElement.scrollLeft = 0;
@@ -201,7 +201,7 @@ function render() {
     tab.setAttribute("aria-selected", String(active));
   }
   $("chart-title").textContent = attack ? "Attack" : coverage ? "Coverage" : "Defence";
-  $("chart-description").textContent = attack ? "Pick defending types · up to 2" : coverage ? "Pick attack types · up to 4 · R = resisted" : "Pick attack types · up to 2";
+  $("chart-description").textContent = attack ? "Pick defending types · up to 4" : coverage ? "Pick attack types · up to 4 · R = resisted" : "Pick attack types · up to 2";
   renderShortcuts();
   renderChart();
 }
